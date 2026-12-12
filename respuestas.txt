@@ -1,0 +1,49 @@
+¿Por qué es conveniente trabajar en ramas separadas en lugar de modificar directamente main?
+Porque main suele representar el código estable y listo para usar en producción. Trabajar en ramas separadas permite:
+- Aislar cada tarea o funcionalidad, para que los cambios incompletos o con errores no afecten a los demás.
+- Que varias personas trabajen en paralelo sin pisarse el código.
+- Revisar los cambios antes de integrarlos (mediante un Pull Request).
+- Descartar fácilmente una rama si la idea no funciona, sin deshacer nada en main.
+- Mantener un historial más claro, con cada rama asociada a un objetivo concreto (aunque a veces se tienen cambios de otras ramas).
+
+¿Qué diferencia existe entre crear un commit y crear un Pull Request?
+- Commit: es un registro local de cambios dentro de un repositorio Git. Guarda una instantánea de los archivos modificados junto con un mensaje que describe el cambio. Se crea con `git commit` y forma parte del historial de la rama en la que estás trabajando.
+- Pull Request (PR): es una solicitud, normalmente en una plataforma como GitHub o GitLab, para integrar los cambios de una rama en otra (por ejemplo, de una rama de funcionalidad a main). Sirve para discutir, revisar y aprobar los cambios antes de fusionarlos. Puede contener uno o varios commits.
+el commit guarda cambios; el Pull Request propone integrarlos y abre un espacio para revisarlos.
+
+¿Qué información debe incluir una buena descripción de Pull Request?
+Una buena descripción debe permitir que el revisor entienda el cambio sin tener que adivinar. Conviene incluir:
+- Título claro y breve que resuma el cambio.
+- Qué problema resuelve o qué funcionalidad añade (el porqué).
+- Qué cambios concretos se han realizado (el qué), y, si es útil, cómo se han implementado.
+- Cómo probarlo: pasos para verificar que funciona, o pruebas ejecutadas.
+- Capturas de pantalla o vídeos, si el cambio afecta a la interfaz.
+- Referencias a issues o tareas relacionadas (por ejemplo, "Closes #12").
+- Notas para el revisor: partes que requieren atención especial, decisiones tomadas, dudas abiertas o cambios que puedan romper algo.
+
+¿Qué responsabilidad tiene el revisor antes de aprobar una integración?
+El revisor debe:
+- Leer y entender los cambios propuestos, y comprobar que cumplen el objetivo descrito en el Pull Request.
+- Revisar la calidad del código: legibilidad, buenas prácticas, coherencia con el estilo del proyecto y posibles errores o casos límite.
+- Verificar que no introduce problemas de seguridad, rendimiento o compatibilidad.
+- Comprobar que los tests existen y pasan, o probar el cambio si es necesario.
+- Hacer comentarios constructivos y pedir cambios cuando sea preciso.
+- Aprobar solo cuando esté razonablemente seguro de que el cambio es correcto y puede integrarse sin riesgo.
+Aprobar no significa asumir que todo está perfecto, sino que el revisor se responsabiliza de que el cambio es aceptable para el proyecto.
+
+¿Qué sucede si el autor realiza nuevos commits después de abrir un Pull Request?
+Los nuevos commits se añaden automáticamente al Pull Request, porque el PR está ligado a la rama de origen. El PR se actualiza con el nuevo código y el historial de la conversación se mantiene.
+Esto implica que:
+- Los revisores pueden ver los cambios nuevos, normalmente en una vista separada de "últimos cambios".
+- Las aprobaciones previas pueden quedar invalidadas, según la configuración del repositorio, y haber que revisar de nuevo.
+- Si el autor responde a un comentario con un commit, conviene indicarlo para facilitar la revisión.
+
+¿Por qué no se recomienda fusionar cambios que no han sido revisados o probados?
+Porque integrar código sin revisar ni probar puede:
+- Introducir errores que afecten a toda la aplicación o en producción, sobre todo si el cambio se hace en main, que es la base de todo el equipo.
+- Romper funcionalidades existentes que el autor no tuvo en cuenta.
+- Introducir vulnerabilidades de seguridad o problemas de rendimiento que solo se detectan en una revisión externa.
+- Dificultar la depuración, porque el origen del fallo se mezcla con otros cambios.
+- Generar deuda técnica: el código mal revisado suele ser más difícil de mantener.
+- Hacer que los demás integrantes del equipo trabajen sobre una base inestable.
+La revisión y las pruebas son una segunda mirada que reduce el riesgo. Fusionar sin ellas traslada el coste de los errores al resto del equipo y a los usuarios finales (producción).
